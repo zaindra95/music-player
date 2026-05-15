@@ -99,6 +99,30 @@ function App() {
           </div>
         </div>
 
+        {/* Playlist Section - Tambahin ini bro! */}
+        <div className="bg-white/10 backdrop-blur-xl border border-white/20 p-4 rounded-3xl shadow-2xl max-h-64 overflow-y-auto custom-scrollbar">
+          <p className="text-sm text-gray-400 mb-4 px-2">Playlist - {songs.length} Lagu</p>
+          {songs.map((song, index) => (
+            <div 
+              key={song.id} 
+              onClick={() => {
+                setCurrentIndex(index);
+                setIsPlaying(false); // Biar reset pas ganti lagu
+              }}
+              className={`flex items-center gap-4 p-3 rounded-2xl cursor-pointer transition-all mb-2 ${currentIndex === index ? 'bg-purple-500/30 border border-purple-400/50' : 'hover:bg-white/5'}`}
+            >
+              <img src={song.cover} className="w-12 h-12 rounded-xl object-cover" alt="" />
+              <div className="flex-1">
+                <h4 className="text-sm font-semibold truncate w-40">{song.title}</h4>
+                <p className="text-xs text-gray-400">{song.artist}</p>
+              </div>
+              {currentIndex === index && (
+                <span className="text-[10px] text-purple-300 font-bold animate-pulse">PLAYING</span>
+              )}
+            </div>
+          ))}
+        </div>
+
         {/* Playlist Section tetap sama... */}
       </div>
     </div>
