@@ -1,0 +1,9 @@
+@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Tambahin ini biar background-nya gelap sejak awal */
+body {
+  @apply bg-[#0f172a] text-white;
+}
